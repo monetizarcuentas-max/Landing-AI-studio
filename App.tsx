@@ -1,35 +1,28 @@
-
-import React, { useState, useEffect } from 'react';
-import TopBanner from './components/TopBanner';
+import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Problem from './components/Problem';
-import Solution from './components/Solution';
-import Pricing from './components/Pricing';
-import HowItWorks from './components/HowItWorks';
-import TargetAudience from './components/TargetAudience';
-import ContactForm from './components/ContactForm';
+import ResultsSection from './components/ResultsSection';
+import ProblemSection from './components/ProblemSection';
+import MethodSection from './components/MethodSection';
+import AboutSection from './components/AboutSection';
+import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
-import NetworkBackground from './components/NetworkBackground';
-import TrustPolicy from './components/TrustPolicy';
+import FloatingWhatsApp from './components/FloatingWhatsApp';
 
 const App: React.FC = () => {
   return (
-    <div className="min-h-screen flex flex-col relative">
-      <TopBanner />
-      <NetworkBackground />
+    <div className="min-h-screen flex flex-col bg-transparent text-white">
       <Navbar />
-      <main className="flex-grow relative z-10">
+      <main className="flex-grow">
         <Hero />
-        <Problem />
-        <Solution />
-        <HowItWorks />
-        <TargetAudience />
-        <TrustPolicy />
-        <Pricing />
-        <ContactForm />
+        <ResultsSection />
+        <ProblemSection />
+        <MethodSection />
+        <AboutSection />
+        <FinalCTA />
       </main>
       <Footer />
+      <FloatingWhatsApp />
     </div>
   );
 };

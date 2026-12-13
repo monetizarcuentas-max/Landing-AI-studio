@@ -1,52 +1,48 @@
-
 import React from 'react';
-import WorkflowAnimation from './WorkflowAnimation';
-import { useLanguage } from '../context/LanguageContext';
+import { CALENDLY_AUDIT_URL } from '../constants';
+import { ArrowRightIcon, CheckIcon } from './Icons';
+import HeroFloatingGraphic from './HeroFloatingGraphic';
 
 const Hero: React.FC = () => {
-  const { t } = useLanguage();
-
-  const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
-    <section className="relative pt-24 pb-32 px-6 immersive-gradient overflow-hidden">
-      {/* Background Orbs */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/20 blur-[140px] rounded-full -mr-80 -mt-80 animate-pulse-slow"></div>
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent/10 blur-[100px] rounded-full -ml-40 -mb-40 animate-pulse-slow" style={{ animationDelay: '2s' }}></div>
-
-      <div className="max-w-7xl mx-auto relative z-10 flex flex-col lg:flex-row items-center gap-16 lg:gap-8">
-        <div className="flex-1 text-center lg:text-left animate-fade-in-up">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-8 border-accent/20 shadow-[0_0_15px_rgba(0,210,255,0.15)]">
-            <span className="material-symbols-outlined text-accent text-sm animate-spin-slow">auto_awesome</span>
-            <span className="text-[10px] md:text-xs font-bold text-accent tracking-[0.2em] uppercase">{t('hero.badge')}</span>
+    <section className="relative pt-14 pb-20 lg:pt-20 lg:pb-24 px-4 sm:px-6 lg:px-8 overflow-x-clip">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+        {/* Left Column (~58%) */}
+        <div className="lg:col-span-7 flex flex-col items-start">
+          <div className="flex items-center gap-2.5 text-xs font-mono font-medium tracking-wide text-cyan-400 mb-5">
+            <span className="w-2 h-2 rounded-full bg-cyan-500 shrink-0" aria-hidden="true" />
+            <span>7 AÑOS GESTIONANDO CAMPAÑAS REALES EN META ADS</span>
           </div>
-          
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] mb-6 tracking-tight text-white">
-            {t('hero.title1')}<span className="gradient-text-primary">{t('hero.title2')}</span>
+
+          <h1 className="font-display font-extrabold text-white tracking-tight leading-[1.08] text-[clamp(2.25rem,4.2vw,3.75rem)] max-w-2xl [text-wrap:balance] mb-6">
+            Dejá de quemar presupuesto en anuncios que no traen ventas.
           </h1>
-          
-          <p className="text-white/70 text-lg md:text-xl leading-relaxed mb-10 max-w-xl mx-auto lg:mx-0">
-            {t('hero.subtitle')}
+
+          <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-xl mb-8">
+            Ordenamos tu estructura de Meta Ads con métricas reales (CTR, CPA y ROAS) para que cada peso invertido tenga retorno medible. Sin recetas mágicas ni contratos de permanencia.
           </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-            <button 
-              onClick={scrollToContact}
-              className="bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-white font-bold py-5 px-10 rounded-2xl glow-primary flex items-center justify-center gap-3 transition-all duration-300 hover:scale-105 active:scale-95 animate-pulse-slow"
+
+          <div className="flex flex-col items-start gap-3.5">
+            <a
+              href={CALENDLY_AUDIT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm sm:text-base font-bold text-slate-950 bg-cyan-500 hover:bg-cyan-400 rounded-xl transition-all duration-150 hover:-translate-y-0.5 shadow-lg shadow-cyan-500/20 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F172A]"
             >
-              {t('hero.cta')}
-              <span className="material-symbols-outlined">arrow_forward</span>
-            </button>
+              <span>Agendar auditoría gratis de 20 min</span>
+              <ArrowRightIcon className="w-4 h-4 shrink-0" />
+            </a>
+
+            <p className="flex items-center gap-2 text-xs sm:text-sm text-slate-400">
+              <CheckIcon className="w-4 h-4 text-emerald-500 shrink-0" />
+              <span>Cuentas activas hoy · Sesión de diagnóstico de 20 min sin costo</span>
+            </p>
           </div>
         </div>
 
-        {/* Hero Visual Element - Animated Workflow */}
-        <div className="w-full lg:flex-1 relative mt-12 lg:mt-0">
-          <div className="relative w-full flex items-center justify-center">
-            <WorkflowAnimation />
-          </div>
+        {/* Right Column (~42%): Floating Holographic Animation */}
+        <div className="lg:col-span-5">
+          <HeroFloatingGraphic />
         </div>
       </div>
     </section>
