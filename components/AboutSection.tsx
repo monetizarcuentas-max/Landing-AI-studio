@@ -16,7 +16,7 @@ const AboutSection: React.FC = () => {
             {!imgError ? (
               <div className="w-full max-w-[400px] mx-auto aspect-[4/5] rounded-xl overflow-hidden border border-slate-700/80 bg-slate-900">
                 <img
-                  src="/assets/aistudio/Mantiene_la_imagen_619d4b73_2K_69ce48fd.jpg"
+                  src="/assets/aistudio/auditoria_1_a_1_c073f2c4.jpg"
                   alt="Ana, fundadora de Sinergia Digital, trabajando con su laptop"
                   width={400}
                   height={500}
